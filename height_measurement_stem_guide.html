@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>គម្រោង STEM: ការវាស់កម្ពស់ស្វ័យប្រវត្តិ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --accent1: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: rgba(255,255,255,0.08);
+    --built-in: #3b82f6;
+    --extension: #8b5cf6;
+    --variable: #f59e0b;
+    --text-block: #10b981;
+    --event: #ec4899;
+    --control: #f97316;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Kantumruy Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0f1e 0%, #1a0a3e 50%, #0a1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(0,212,255,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(124,58,237,0.08) 0%, transparent 60%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent1), #fff, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .header-sub {
+    color: var(--text-muted);
+    font-size: 14px;
+    position: relative;
+  }
+  .tech-pills {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    position: relative;
+  }
+  .tech-pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--accent1);
+  }
+
+  /* MAIN LAYOUT */
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent1);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    font-size: 18px;
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: rgba(0,212,255,0.05);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-left: 4px solid var(--accent1);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .warning-box {
+    background: rgba(245,158,11,0.05);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-left: 4px solid var(--accent4);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .success-box {
+    background: rgba(16,185,129,0.05);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-left: 4px solid var(--accent3);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+
+  /* HARDWARE TABLE */
+  .hw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .hw-table th {
+    background: var(--surface2);
+    padding: 12px 16px;
+    text-align: left;
+    color: var(--accent1);
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+  }
+  .hw-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .hw-table tr:hover td { background: var(--surface2); }
+
+  /* WIRING DIAGRAM */
+  .wire-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .wire-table th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    color: var(--accent2);
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .wire-table td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+  .pin-vcc { color: #ef4444; font-weight: 700; }
+  .pin-gnd { color: #94a3b8; font-weight: 700; }
+  .pin-trig { color: #f59e0b; font-weight: 700; }
+  .pin-echo { color: #10b981; font-weight: 700; }
+  .pin-5v { color: #ef4444; }
+  .pin-d { color: #60a5fa; }
+
+  /* EXTENSION LEGEND */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0 24px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* BLOCK CODES */
+  .block-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .block-section-header {
+    background: var(--surface2);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .block-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .block-section-body {
+    padding: 20px;
+  }
+
+  /* INDIVIDUAL BLOCK */
+  .block-group {
+    margin-bottom: 28px;
+  }
+  .block-group-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .block {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 8px;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+  }
+  .block-indent {
+    margin-left: 24px;
+  }
+  .block-indent2 {
+    margin-left: 48px;
+  }
+  .block-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tag-builtin { background: var(--built-in); color: #fff; }
+  .tag-extension { background: var(--extension); color: #fff; }
+  .tag-variable { background: var(--variable); color: #000; }
+  .tag-text { background: var(--text-block); color: #fff; }
+  .tag-event { background: var(--event); color: #fff; }
+  .tag-control { background: var(--control); color: #fff; }
+  .tag-operator { background: #16a34a; color: #fff; }
+
+  .block-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: #e2e8f0;
+    flex: 1;
+  }
+  .block-code .val {
+    color: var(--accent1);
+    font-weight: 600;
+  }
+  .block-code .var {
+    color: var(--accent4);
+    font-style: italic;
+  }
+  .block-code .str {
+    color: var(--accent3);
+  }
+  .block-code .op {
+    color: #f472b6;
+  }
+  .block-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .block-content {
+    flex: 1;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 20px 0;
+  }
+
+  /* COSTUME TABLE */
+  .costume-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .costume-table th {
+    background: var(--surface2);
+    padding: 11px 14px;
+    text-align: left;
+    color: var(--accent2);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .costume-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .height-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .color-bar {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* FORMULA BOX */
+  .formula-box {
+    background: var(--surface2);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 10px;
+    padding: 20px 24px;
+    text-align: center;
+    margin: 16px 0;
+  }
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent1);
+    margin-bottom: 8px;
+  }
+  .formula-note {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* STEP CIRCLES */
+  .steps {
+    counter-reset: step;
+  }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+  }
+  .step-body { flex: 1; padding-top: 4px; }
+  .step-title { font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .step-detail { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent3);
+    white-space: nowrap;
+  }
+
+  ul.checklist {
+    list-style: none;
+    padding: 0;
+  }
+  ul.checklist li {
+    padding: 5px 0 5px 24px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text);
+  }
+  ul.checklist li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent3);
+    font-weight: 700;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+    header { padding: 40px 20px 36px; }
+    h1 { font-size: 22px; }
+    .section-title { font-size: 17px; }
+  }
+
+  .note-inline {
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #c4b5fd;
+    margin-top: 8px;
+    display: inline-block;
+    width: 100%;
+  }
+
+  .extension-header {
+    background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(0,212,255,0.08));
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ext-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .ext-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .ext-detail {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">🎓 STEM PROJECT — mBlock 5 + Arduino</div>
+  <h1>🔭 ប្រព័ន្ធវាស់កម្ពស់ស្វ័យប្រវត្តិ</h1>
+  <p class="header-sub">Automatic Height Measurement System · Arduino Uno R3 + HC-SR04 + mBlock 5</p>
+  <div class="tech-pills">
+    <span class="tech-pill">🔌 Arduino Uno R3</span>
+    <span class="tech-pill">📡 HC-SR04 Ultrasonic</span>
+    <span class="tech-pill">🧩 mBlock 5 (Block Code)</span>
+    <span class="tech-pill">📱 Tablet via USB</span>
+    <span class="tech-pill">🎭 Sprite Costume</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== SECTION 0: OVERVIEW ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#0ea5e9,#0284c7)">0</div>
+      <div>
+        <div class="section-title">ទិដ្ឋភាពទូទៅនៃគម្រោង</div>
+        <div class="section-desc">Project Overview</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>💡 គំនិតគម្រោង:</strong> ដំឡើង HC-SR04 នៅខ្ពស់ (ឧ. ១៩០cm) ចង្អុលមកក្រោម → វាស់ចម្ងាយទៅសំពត់ → គណនា: <strong>កម្ពស់ = កម្ពស់ Sensor − ចម្ងាយ</strong> → បង្ហាញលទ្ធផលនៅ Tablet តាម USB ។
+    </div>
+
+    <div class="formula-box">
+      <div class="formula">កម្ពស់ (cm) = ចំណុចតំឡើង Sensor − ចម្ងាយ HC-SR04</div>
+      <div class="formula-note">ឧ. Sensor ស្ថិតនៅ 190cm · វាស់ចម្ងាយបាន 50cm → កម្ពស់ = 190 − 50 = <span style="color:var(--accent3);font-weight:700">140cm</span></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title"><span class="icon">⚙️</span> Hardware</div>
+        <ul class="checklist">
+          <li>Arduino Uno R3 × 1</li>
+          <li>HC-SR04 Ultrasonic Sensor × 1</li>
+          <li>USB Cable (Type-A to B) × 1</li>
+          <li>Jumper Wires × 4</li>
+          <li>Breadboard (ស្រេចចិត្ត)</li>
+          <li>Tablet / Computer × 1</li>
+          <li>Tripod / ជើងទ្រ Sensor</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">💻</span> Software</div>
+        <ul class="checklist">
+          <li>mBlock 5 (Desktop App)</li>
+          <li>Arduino UNO Extension</li>
+          <li>USB Driver (CH340)</li>
+          <li>mBlock Device Service</li>
+          <li>Sprite Costumes (5 ល្បែង)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 1: HARDWARE WIRING ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#10b981,#059669)">1</div>
+      <div>
+        <div class="section-title">ការភ្ជាប់ Hardware</div>
+        <div class="section-desc">HC-SR04 → Arduino Uno R3 Wiring</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📡</span> ការភ្ជាប់ HC-SR04 ទៅ Arduino</div>
+      <table class="wire-table">
+        <tr>
+          <th>HC-SR04 Pin</th>
+          <th>→</th>
+          <th>Arduino Pin</th>
+          <th>ពណ៌ Wire</th>
+          <th>មុខងារ</th>
+        </tr>
+        <tr>
+          <td class="pin-vcc">VCC</td>
+          <td>→</td>
+          <td class="pin-5v">5V</td>
+          <td>🔴 ក្រហម</td>
+          <td>ភ្លើង +5V</td>
+        </tr>
+        <tr>
+          <td class="pin-trig">TRIG</td>
+          <td>→</td>
+          <td class="pin-d">Pin 9</td>
+          <td>🟡 លឿង</td>
+          <td>ផ្ញើរសញ្ញាអ៊ុលតាសោន</td>
+        </tr>
+        <tr>
+          <td class="pin-echo">ECHO</td>
+          <td>→</td>
+          <td class="pin-d">Pin 10</td>
+          <td>🟢 បៃតង</td>
+          <td>ទទួលរសញ្ញាឆ្លើយ</td>
+        </tr>
+        <tr>
+          <td class="pin-gnd">GND</td>
+          <td>→</td>
+          <td class="pin-gnd">GND</td>
+          <td>⚫ ខ្មៅ</td>
+          <td>ដីភ្លើង</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="warning-box">
+      ⚠️ <strong>ចំណាំ:</strong> ដំឡើង Sensor ចង្អុលចុះ (face-down) ឱ្យចម្ងាយ≥ ១៨០cm ពីជាន់ ហើយកំណត់ <strong>sensorHeight</strong> ឱ្យត្រូវនឹងកម្ពស់ដំឡើង Sensor ជាក់ស្ដែង (ជា cm) ។
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: mBlock5 SETUP ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">2</div>
+      <div>
+        <div class="section-title">ការដំឡើង mBlock 5</div>
+        <div class="section-desc">Extensions + Device + Live Mode Setup</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">ទាញយក mBlock 5 Desktop</div>
+          <div class="step-detail">ចូល <strong>mblock.makeblock.com</strong> → Download mBlock 5 Desktop → ដំឡើងលើ Tablet/PC</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">បន្ថែម Extension: Arduino Uno</div>
+          <div class="step-detail">ចុច <strong>"+"</strong> (Add Extension) នៅខាងក្រោម Blocks panel → ស្វែងរក <span class="chip">Arduino Uno</span> → ចុច Add</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">ភ្ជាប់ Arduino តាម USB</div>
+          <div class="step-detail">ភ្ជាប់ USB Cable ពី Arduino ទៅ Tablet → mBlock នឹងរកឃើញ Port → ចុច <strong>Connect</strong></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">ជ្រើស Live Mode (⭐ សំខាន់ណាស់!)</div>
+          <div class="step-detail">នៅ Device panel → ចុច <strong>"Live"</strong> mode ។ Live Mode ធ្វើឱ្យ Sprite អាចអានទិន្នន័យ Sensor ដោយផ្ទាល់ ។ <em>មិនប្រើ Upload mode</em></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">បង្កើត Variables ទាំងអស់</div>
+          <div class="step-detail">Variables → Make a Variable → បង្កើត: <span class="chip">distance</span> <span class="chip">height</span> <span class="chip">sensorHeight</span> <span class="chip">displayMsg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extensions Info -->
+    <div style="margin-top: 24px;">
+      <div class="section-title" style="margin-bottom: 16px; font-size: 16px;">🔌 Extension ដែលប្រើក្នុងគម្រោងនេះ</div>
+
+      <div class="extension-header">
+        <div class="ext-icon" style="background:rgba(124,58,237,0.2)">🤖</div>
+        <div>
+          <div class="ext-name">Arduino Uno Extension</div>
+          <div class="ext-detail">ឈ្មោះ: <strong>"Arduino Uno"</strong> · ប្រភេទ: Device Extension · មាននៅក្នុង mBlock 5 Extensions Library</div>
+          <div class="ext-detail" style="color:#a78bfa;margin-top:4px">ផ្ដល់ Block: read ultrasonic, digital pin, analog pin, serial write — ប្រើក្នុង Live Mode</div>
+        </div>
+      </div>
+
+      <div class="note-inline">
+        📌 នៅក្នុង mBlock 5 Live Mode: Sprite អាចប្រើ <strong>Arduino Uno Extension blocks</strong> ដើម្បីអានទិន្នន័យ Sensor ដោយផ្ទាល់តាម USB ។ Block ទាំងនេះមានពណ៌ <span style="color:#8b5cf6;font-weight:700">ស្វាយ</span> (Extension blocks) ។
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div style="margin-top: 20px;">
+      <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;">📖 ពន្យល់ប្រភេទ Block (Color Legend):</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--event)"></div> EVENT block</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--control)"></div> CONTROL block</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--built-in)"></div> BUILT-IN block</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--extension)"></div> EXTENSION block</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--variable)"></div> VARIABLE block</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--text-block)"></div> TEXT / VALUE</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div> OPERATOR block</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: SPRITE COSTUMES ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#ec4899,#be185d)">3</div>
+      <div>
+        <div class="section-title">Sprite Costumes (5 ល្បែង)</div>
+        <div class="section-desc">Costume Design សម្រាប់ Range កម្ពស់ផ្សេងៗ</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      🎨 បង្កើត Sprite ចំនួន <strong>1</strong> ដែលមាន <strong>Costume 5 ល្បែង</strong> ។ Costume នីមួយៗតំណាងឱ្យ Range កម្ពស់ ហើយត្រូវមានទំហំធំ ដើម្បីឱ្យអ្នកចូលរួមមើលឃើញច្បាស់ពីចម្ងាយ ។
+    </div>
+
+    <table class="costume-table">
+      <tr>
+        <th>#</th>
+        <th>Costume Name</th>
+        <th>Range កម្ពស់</th>
+        <th>ពណ៌ Background</th>
+        <th>ខ្លឹមសារ / Text</th>
+      </tr>
+      <tr>
+        <td><strong>1</strong></td>
+        <td><span class="chip">costume_wait</span></td>
+        <td><span class="height-badge" style="background:rgba(148,163,184,0.15);color:#94a3b8">— (រង់ចាំ)</span></td>
+        <td><span class="color-bar" style="background:#1e293b"></span>Navy ងងឹត</td>
+        <td>🟢 "ចូរឈរត្រង់ · Please Stand Here" (Animation ព្រួញចង្អុល)</td>
+      </tr>
+      <tr>
+        <td><strong>2</strong></td>
+        <td><span class="chip">costume_short</span></td>
+        <td><span class="height-badge" style="background:rgba(239,68,68,0.15);color:#f87171">≤ 149 cm</span></td>
+        <td><span class="color-bar" style="background:#7f1d1d"></span>ក្រហម</td>
+        <td>👧 រូបតូច + "XX cm" ធំ + "Below Average"</td>
+      </tr>
+      <tr>
+        <td><strong>3</strong></td>
+        <td><span class="chip">costume_below_avg</span></td>
+        <td><span class="height-badge" style="background:rgba(245,158,11,0.15);color:#fbbf24">150–164 cm</span></td>
+        <td><span class="color-bar" style="background:#78350f"></span>លឿង</td>
+        <td>🧑 រូបមធ្យម-តូច + "XX cm" + "Below Average"</td>
+      </tr>
+      <tr>
+        <td><strong>4</strong></td>
+        <td><span class="chip">costume_average</span></td>
+        <td><span class="height-badge" style="background:rgba(16,185,129,0.15);color:#34d399">165–174 cm</span></td>
+        <td><span class="color-bar" style="background:#064e3b"></span>បៃតង</td>
+        <td>🧑 រូបមធ្យម + "XX cm" + "Average Height ✓"</td>
+      </tr>
+      <tr>
+        <td><strong>5</strong></td>
+        <td><span class="chip">costume_tall</span></td>
+        <td><span class="height-badge" style="background:rgba(0,212,255,0.15);color:#22d3ee">≥ 175 cm</span></td>
+        <td><span class="color-bar" style="background:#0c4a6e"></span>ខៀវ</td>
+        <td>🧍 រូបខ្ពស់ + "XX cm" + "Above Average 🌟"</td>
+      </tr>
+    </table>
+
+    <div class="warning-box" style="margin-top:16px">
+      🎨 <strong>Tips:</strong> ប្រើ mBlock Costume Editor → គូររូប Silhouette មនុស្ស + Text ធំ (font ≥80px) + ពណ៌ Background ខ្លាំង ។ ផ្ទាំង Sprite គួរតែ <strong>640×480px</strong> ហើយ Text "XX cm" ត្រូវជំនួសដោយ Variable នៅ Sprite code ។
+    </div>
+  </div>
+
+  <!-- ===== SECTION 4: DEVICE CODE (Arduino Live Mode) ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#f59e0b,#d97706)">4</div>
+      <div>
+        <div class="section-title">Block Code នៅ Device (Arduino Uno)</div>
+        <div class="section-desc">Live Mode · Arduino Side Block Code · mBlock 5</div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      📌 នៅ <strong>Live Mode</strong> ក្នុង mBlock 5: Device (Arduino) ជាទូទៅ <em>មិនតម្រូវ</em>ឱ្យសរសេរ Block Code ខាង Device ដោយឡែក ពីព្រោះ Sprite Side អាចអានតម្លៃ Sensor ដោយផ្ទាល់ ។ ប៉ុន្ដែ ប្រសិនបើចង់ Push ទិន្នន័យ ឬ ប្រើ Serial communication យើងអាចបន្ថែមនៅខាង Device ។ ខាងក្រោមជា Code ខាង Device (Optional Setup) ។
+    </div>
+
+    <div class="block-section">
+      <div class="block-section-header">
+        <span style="font-size:18px">⚙️</span>
+        <div>
+          <div class="block-section-title">Device Block Code (Arduino Side — Live Mode)</div>
+          <div style="font-size:12px;color:var(--text-muted)">ប្រើ Extension: Arduino Uno · Mode: Live</div>
+        </div>
+      </div>
+      <div class="block-section-body">
+
+        <div class="block-group">
+          <div class="block-group-label">🟢 ចាប់ផ្ដើម (When Device Starts)</div>
+
+          <div class="block">
+            <span class="block-tag tag-event">EVENT</span>
+            <div class="block-content">
+              <div class="block-code">when device starts up</div>
+              <div class="block-desc">📦 Built-in Event Block · ប្រើប្រភេទ: <strong>Event</strong> · ចាប់ផ្ដើម Device Program</div>
+            </div>
+          </div>
+
+          <div class="block block-indent">
+            <span class="block-tag tag-extension">EXTENSION</span>
+            <div class="block-content">
+              <div class="block-code">set pin <span class="val">9</span> as output</div>
+              <div class="block-desc">🔌 Arduino Uno Extension · កំណត់ Pin 9 (TRIG) ជា Output · Extension: <strong>"Arduino Uno"</strong></div>
+            </div>
+          </div>
+
+          <div class="block block-indent">
+            <span class="block-tag tag-extension">EXTENSION</span>
+            <div class="block-content">
+              <div class="block-code">set pin <span class="val">10</span> as input</div>
+              <div class="block-desc">🔌 Arduino Uno Extension · កំណត់ Pin 10 (ECHO) ជា Input · Extension: <strong>"Arduino Uno"</strong></div>
+            </div>
+          </div>
+
+          <div class="block block-indent">
+            <span class="block-tag tag-extension">EXTENSION</span>
+            <div class="block-content">
+              <div class="block-code">serial set baud rate to <span class="val">9600</span></div>
+              <div class="block-desc">📡 Arduino Uno Extension · កំណត់ Serial Speed · Extension: <strong>"Arduino Uno"</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="block-group">
+          <div class="block-group-label">🔁 Loop ជាបន្ត (Forever)</div>
+
+          <div class="block">
+            <span class="block-tag tag-control">CONTROL</span>
+            <div class="block-content">
+              <div class="block-code">forever</div>
+              <div class="block-desc">🔄 Built-in Control Block · Loop ជាបន្ត</div>
+            </div>
+          </div>
+
+          <div class="block block-indent">
+            <span class="block-tag tag-extension">EXTENSION</span>
+            <div class="block-content">
+              <div class="block-code">serial write string <span class="str">[</span><span class="val">ultrasonic sensor, trig pin: 9, echo pin: 10</span><span class="str">]</span></div>
+              <div class="block-desc">📤 Arduino Uno Extension · ផ្ញើតម្លៃ Sensor ទៅ Serial · Block ពិត: <strong>"serial write [value]"</strong> · Extension: <strong>"Arduino Uno"</strong></div>
+            </div>
+          </div>
+
+          <div class="block block-indent">
+            <span class="block-tag tag-control">CONTROL</span>
+            <div class="block-content">
+              <div class="block-code">wait <span class="val">0.1</span> seconds</div>
+              <div class="block-desc">⏱️ Built-in Control Block · រង់ចាំ 100ms មុន Loop ម្ដងទៀត</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="note-inline">
+          💡 ក្នុង Live Mode, Device code ខាងលើ <em>គ្រាន់តែ optional</em> ។ Block ចំបងគឺ Sprite ប្រើ <strong>Extension block "read ultrasonic sensor"</strong> ដោយផ្ទាល់ ។
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 5: SPRITE CODE ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#ec4899,#9333ea)">5</div>
+      <div>
+        <div class="section-title">Block Code នៅ Sprite (⭐ ចំបងបំផុត!)</div>
+        <div class="section-desc">Sprite Side · mBlock 5 Live Mode · Complete Block-by-Block Guide</div>
+      </div>
+    </div>
+
+    <!-- SCRIPT 1: Initialization -->
+    <div class="block-section">
+      <div class="block-section-header">
+        <span style="font-size:18px">🚀</span>
+        <div>
+          <div class="block-section-title">Script 1 · ចាប់ផ្ដើម (Initialization)</div>
+          <div style="font-size:12px;color:var(--text-muted)">ដំឡើង Variable + Costume ដំបូង</div>
+        </div>
+      </div>
+      <div class="block-section-body">
+
+        <div class="block">
+          <span class="block-tag tag-event">EVENT</span>
+          <div class="block-content">
+            <div class="block-code">when 🚩 clicked</div>
+            <div class="block-desc">📦 Built-in Event Block · Category: <strong>Events</strong> · ចាប់ផ្ដើមទាំងអស់នៅពេលចុច Green Flag</div>
+          </div>
+        </div>
+
+        <div class="block block-indent">
+          <span class="block-tag tag-variable">VARIABLE</span>
+          <div class="block-content">
+            <div class="block-code">set <span class="var">sensorHeight</span> to <span class="val">190</span></div>
+            <div class="block-desc">📊 Variable Block · Category: <strong>Variables</strong> · កំណត់កម្ពស់ Sensor ពីដីជា 190cm (ផ្លាស់ប្ដូរតាម Setup ជាក់ស្ដែង)</div>
+          </div>
+        </div>
+
+        <div class="block block-indent">
+          <span class="block-tag tag-variable">VARIABLE</span>
+          <div class="block-content">
+            <div class="block-code">set <span class="var">distance</span> to <span class="val">0</span></div>
+            <div class="block-desc">📊 Variable Block · Category: <strong>Variables</strong> · Reset ចម្ងាយ</div>
+          </div>
+        </div>
+
+        <div class="block block-indent">
+          <span class="block-tag tag-variable">VARIABLE</span>
+          <div class="block-content">
+            <div class="block-code">set <span class="var">height</span> to <span class="val">0</span></div>
+            <div class="block-desc">📊 Variable Block · Category: <strong>Variables</strong> · Reset កម្ពស់</div>
+          </div>
+        </div>
+
+        <div class="block block-indent">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">switch costume to <span class="str">costume_wait</span></div>
+            <div class="block-desc">🎭 Built-in Looks Block · Category: <strong>Looks</strong> · បង្ហាញ Costume "រង់ចាំ" ដំបូង</div>
+          </div>
+        </div>
+
+        <div class="block block-indent">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">set size to <span class="val">100</span> %</div>
+            <div class="block-desc">📐 Built-in Looks Block · Category: <strong>Looks</strong> · ទំហំ Sprite 100%</div>
+          </div>
+        </div>
+
+        <div class="block block-indent">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">show</div>
+            <div class="block-desc">👁️ Built-in Looks Block · Category: <strong>Looks</strong> · បង្ហាញ Sprite</div>
+          </div>
+        </div>
+
+        <div class="block block-indent">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">go to x: <span class="val">0</span> y: <span class="val">0</span></div>
+            <div class="block-desc">📍 Built-in Motion Block · Category: <strong>Motion</strong> · ដាក់ Sprite ចំកណ្ដាល Stage</div>
+          </div>
+        </div>
+
+        <div class="block block-indent">
+          <span class="block-tag tag-control">CONTROL</span>
+          <div class="block-content">
+            <div class="block-code">forever</div>
+            <div class="block-desc">🔄 Built-in Control Block · Category: <strong>Control</strong> · ចាប់ផ្ដើម Loop បន្ត → ចូលរួម Script 2</div>
+          </div>
+        </div>
+
+        <!-- Inside forever -->
+        <div class="block block-indent2">
+          <span class="block-tag tag-variable">VARIABLE</span>
+          <div class="block-content">
+            <div class="block-code">set <span class="var">distance</span> to 
+            [<span style="color:#8b5cf6">read ultrasonic sensor, trig pin: <span class="val">9</span> echo pin: <span class="val">10</span></span>]</div>
+            <div class="block-desc">⭐ Extension Block (Arduino Uno) · Category: <strong>Arduino Uno Extension</strong> · ឈ្មោះ Block: <strong>"read ultrasonic sensor trig pin [9] echo pin [10]"</strong> · ផ្ដល់ចម្ងាយជា cm</div>
+          </div>
+        </div>
+
+        <div class="block block-indent2">
+          <span class="block-tag tag-variable">VARIABLE</span>
+          <div class="block-content">
+            <div class="block-code">set <span class="var">height</span> to 
+            [<span class="op"><span class="var">sensorHeight</span> − <span class="var">distance</span></span>]</div>
+            <div class="block-desc">🧮 Variable + Operator Block · Category: <strong>Variables + Operators</strong> · គណនា: height = sensorHeight − distance</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="block-group-label">🔍 ត្រួតពិនិត្យ: តើមានមនុស្សឈរដែរទេ? (distance &gt; 5 = មាន)</div>
+
+        <div class="block block-indent2">
+          <span class="block-tag tag-control">CONTROL</span>
+          <div class="block-content">
+            <div class="block-code">if <span class="op">[<span class="var">distance</span> &gt; <span class="val">5</span>] and [<span class="var">height</span> &gt; <span class="val">80</span>]</span> then</div>
+            <div class="block-desc">🔀 Control + Operator Block · Category: <strong>Control / Operators</strong> · ពិនិត្យ Sensor ឃើញ (distance&gt;5) + height &gt; 80cm (valid)</div>
+          </div>
+        </div>
+
+        <!-- Inside IF -->
+        <div class="block" style="margin-left:72px">
+          <span class="block-tag tag-control">CONTROL</span>
+          <div class="block-content">
+            <div class="block-code">if <span class="op"><span class="var">height</span> &lt; <span class="val">150</span></span> then</div>
+            <div class="block-desc">🔀 Built-in Control · ពិនិត្យ Range: ≤ 149cm</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:96px">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">switch costume to <span class="str">costume_short</span></div>
+            <div class="block-desc">🎭 Looks Block · ប្ដូរ Costume ពណ៌ក្រហម (≤149cm)</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:72px">
+          <span class="block-tag tag-control">CONTROL</span>
+          <div class="block-content">
+            <div class="block-code">else if <span class="op"><span class="var">height</span> &lt; <span class="val">165</span></span> then</div>
+            <div class="block-desc">🔀 Built-in Control · Range 150–164cm</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:96px">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">switch costume to <span class="str">costume_below_avg</span></div>
+            <div class="block-desc">🎭 Looks Block · ប្ដូរ Costume ពណ៌លឿង (150–164cm)</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:72px">
+          <span class="block-tag tag-control">CONTROL</span>
+          <div class="block-content">
+            <div class="block-code">else if <span class="op"><span class="var">height</span> &lt; <span class="val">175</span></span> then</div>
+            <div class="block-desc">🔀 Built-in Control · Range 165–174cm</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:96px">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">switch costume to <span class="str">costume_average</span></div>
+            <div class="block-desc">🎭 Looks Block · ប្ដូរ Costume ពណ៌បៃតង (165–174cm)</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:72px">
+          <span class="block-tag tag-control">CONTROL</span>
+          <div class="block-content">
+            <div class="block-code">else</div>
+            <div class="block-desc">🔀 Built-in Control · Range ≥ 175cm</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:96px">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">switch costume to <span class="str">costume_tall</span></div>
+            <div class="block-desc">🎭 Looks Block · ប្ដូរ Costume ពណ៌ខៀវ (≥175cm)</div>
+          </div>
+        </div>
+
+        <hr class="divider">
+        <div class="block-group-label">📢 បង្ហាញ Text លទ្ធផលកម្ពស់ (Say Block)</div>
+
+        <div class="block block-indent2">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">say [join <span class="str">"🎯 កម្ពស់របស់អ្នក: "</span> [join <span class="var">height</span> <span class="str">" cm"</span>]]</div>
+            <div class="block-desc">💬 Built-in Looks Block + Operator Block (join) · Category: <strong>Looks / Operators</strong> · ឈ្មោះ Block ជាក់ស្ដែង: <strong>"say [ ]"</strong> + <strong>"join [ ] [ ]"</strong> · បង្ហាញ Text ជាប់ Sprite</div>
+          </div>
+        </div>
+
+        <!-- ELSE: No person -->
+        <div class="block block-indent2">
+          <span class="block-tag tag-control">CONTROL</span>
+          <div class="block-content">
+            <div class="block-code">else (no person detected)</div>
+            <div class="block-desc">🔀 Built-in Control · ករណី: Sensor មិនឃើញ (distance ≤ 5)</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:72px">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">switch costume to <span class="str">costume_wait</span></div>
+            <div class="block-desc">🎭 Looks Block · ត្រឡប់ Costume "រង់ចាំ"</div>
+          </div>
+        </div>
+
+        <div class="block" style="margin-left:72px">
+          <span class="block-tag tag-builtin">BUILT-IN</span>
+          <div class="block-content">
+            <div class="block-code">say <span class="str">"👤 ចូរឈរត្រង់ · Please Stand Here"</span></div>
+            <div class="block-desc">💬 Looks Block · Category: <strong>Looks</strong> · ស្នើឱ្យអ្នកចូលរួមមកឈរ</div>
+          </div>
+        </div>
+
+        <!-- Wait -->
+        <div class="block block-indent2">
+          <span class="block-tag tag-control">CONTROL</span>
+          <div class="block-content">
+            <div class="block-code">wait <span class="val">0.5</span> seconds</div>
+            <div class="block-desc">⏱️ Built-in Control Block · Category: <strong>Control</strong> · ធ្វើ Loop រាល់ 500ms (2 ដងក្នុង 1 វិនាទី)</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCRIPT 2: Sound + Celebration -->
+    <div class="block-section">
+      <div class="block-section-header">
+        <span style="font-size:18px">🎵</span>
+        <div>
+          <div class="block-section-title">Script 2 · Sound + Animation (Optional Enhancement)</div>
+          <div style="font-size:12px;color:var(--text-muted)">ផ្ញើ Broadcast → Trigger Sound + Visual Effect</div>
+        </div>
+      </div>
+      <div class="block-section-body">
+
+        <div class="block-group">
+          <div class="block-group-label">📣 Broadcast នៅពេល Costume ប្ដូរ (ដាក់ក្នុង if block)</div>
+
+          <div class="block">
+            <span class="block-tag tag-builtin">BUILT-IN</span>
+            <div class="block-content">
+              <div class="block-code">broadcast <span class="str">"height_detected"</span></div>
+              <div class="block-desc">📡 Built-in Events Block · Category: <strong>Events</strong> · ឈ្មោះ Block: <strong>"broadcast [ ]"</strong> · ផ្ញើ Signal ទៅ Script ផ្សេង</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="block-group">
+          <div class="block-group-label">🎧 ទទួលការ Broadcast + Sound</div>
+
+          <div class="block">
+            <span class="block-tag tag-event">EVENT</span>
+            <div class="block-content">
+              <div class="block-code">when I receive <span class="str">"height_detected"</span></div>
+              <div class="block-desc">📦 Built-in Events Block · Category: <strong>Events</strong> · ទទួលការ Broadcast</div>
+            </div>
+          </div>
+
+          <div class="block block-indent">
+            <span class="block-tag tag-builtin">BUILT-IN</span>
+            <div class="block-content">
+              <div class="block-code">play sound <span class="str">"Cheer"</span> until done</div>
+              <div class="block-desc">🔊 Built-in Sound Block · Category: <strong>Sound</strong> · លេង Sound Effect</div>
+            </div>
+          </div>
+
+          <div class="block block-indent">
+            <span class="block-tag tag-builtin">BUILT-IN</span>
+            <div class="block-content">
+              <div class="block-code">set color effect to <span class="val">0</span></div>
+              <div class="block-desc">🎨 Built-in Looks Block · Reset Visual Effect</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCRIPT 3: Display Variable on Stage -->
+    <div class="block-section">
+      <div class="block-section-header">
+        <span style="font-size:18px">📊</span>
+        <div>
+          <div class="block-section-title">Script 3 · បង្ហាញ Variable Monitor នៅ Stage</div>
+          <div style="font-size:12px;color:var(--text-muted)">Variable Display Settings</div>
+        </div>
+      </div>
+      <div class="block-section-body">
+        <div class="block">
+          <span class="block-tag tag-variable">VARIABLE</span>
+          <div class="block-content">
+            <div class="block-code">show variable <span class="var">height</span></div>
+            <div class="block-desc">📊 Variable Block · Category: <strong>Variables</strong> · ឈ្មោះ Block: <strong>"show variable [height]"</strong> · បង្ហាញ Monitor លទ្ធផល height នៅ Stage</div>
+          </div>
+        </div>
+
+        <div class="block">
+          <span class="block-tag tag-variable">VARIABLE</span>
+          <div class="block-content">
+            <div class="block-code">show variable <span class="var">distance</span></div>
+            <div class="block-desc">📊 Variable Block · Category: <strong>Variables</strong> · បង្ហាញ distance (ល្អសម្រាប់ Debug)</div>
+          </div>
+        </div>
+
+        <div class="note-inline">
+          💡 Right-click លើ Variable Monitor → <strong>"large readout"</strong> → Monitor នឹងបង្ហាញ Text ធំ ងាយអាន ពីចម្ងាយ ។
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 6: CALIBRATION ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#10b981,#0891b2)">6</div>
+      <div>
+        <div class="section-title">ការ Calibrate (ប្ដូរតម្លៃ sensorHeight)</div>
+        <div class="section-desc">Accuracy Optimization</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title"><span class="icon">📏</span> វិធី Calibrate</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num" style="width:26px;height:26px;font-size:11px">1</div>
+            <div class="step-body">
+              <div class="step-detail">វាស់កម្ពស់ Sensor ពីជាន់ (ជា cm) ជាក់ស្ដែង</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="width:26px;height:26px;font-size:11px">2</div>
+            <div class="step-body">
+              <div class="step-detail">ដំឡើង Block: <span class="chip">set sensorHeight to [ដូចនឹងវាស់]</span></div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="width:26px;height:26px;font-size:11px">3</div>
+            <div class="step-body">
+              <div class="step-detail">ឈរក្រោម Sensor → ពិនិត្យ height = ត្រឹម ±2cm</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" style="width:26px;height:26px;font-size:11px">4</div>
+            <div class="step-body">
+              <div class="step-detail">ប្រសិនបើ Height ច្រើនពេក → ថយ sensorHeight បន្តិច</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">⚠️</span> ចំណុចប្រយ័ត្ន</div>
+        <ul class="checklist">
+          <li>Sensor ត្រូវចង្អុលចុះ 90° ពិតប្រាកដ</li>
+          <li>ចម្ងាយ Sensor ≤ 3m (HC-SR04 range)</li>
+          <li>មិនគួរ Sensor ខ្លួញ ឬ ទ្លាក់</li>
+          <li>Light ខ្លាំងអាចប៉ះពាល់ HC-SR04</li>
+          <li>ស្ថានភាព: Live Mode ជានិច្ចកាល</li>
+          <li>USB Cable ត្រូវជា Data cable (មិនមែន Charge-only)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 7: BLOCK SUMMARY TABLE ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#0ea5e9,#7c3aed)">7</div>
+      <div>
+        <div class="section-title">សង្ខេប Block ទាំងអស់ (Full Block Reference)</div>
+        <div class="section-desc">Block Name · Type · Extension · Category</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <table class="hw-table">
+        <tr>
+          <th>Block Name (mBlock 5)</th>
+          <th>ប្រភេទ</th>
+          <th>Extension / Category</th>
+          <th>មុខងារ</th>
+        </tr>
+        <tr>
+          <td><span class="chip">when 🚩 clicked</span></td>
+          <td><span class="block-tag tag-event" style="font-size:10px;padding:1px 6px">EVENT</span></td>
+          <td>Built-in · Events</td>
+          <td>ចាប់ផ្ដើម Program</td>
+        </tr>
+        <tr>
+          <td><span class="chip">forever</span></td>
+          <td><span class="block-tag tag-control" style="font-size:10px;padding:1px 6px">CONTROL</span></td>
+          <td>Built-in · Control</td>
+          <td>Loop អចិន្ត្រៃ</td>
+        </tr>
+        <tr>
+          <td><span class="chip">if...then...else</span></td>
+          <td><span class="block-tag tag-control" style="font-size:10px;padding:1px 6px">CONTROL</span></td>
+          <td>Built-in · Control</td>
+          <td>ពិនិត្យ condition</td>
+        </tr>
+        <tr>
+          <td><span class="chip">wait [ ] seconds</span></td>
+          <td><span class="block-tag tag-control" style="font-size:10px;padding:1px 6px">CONTROL</span></td>
+          <td>Built-in · Control</td>
+          <td>ពន្យារពេល</td>
+        </tr>
+        <tr>
+          <td><span class="chip">set [var] to [ ]</span></td>
+          <td><span class="block-tag tag-variable" style="font-size:10px;padding:1px 6px">VARIABLE</span></td>
+          <td>Built-in · Variables</td>
+          <td>ដំឡើង Variable</td>
+        </tr>
+        <tr>
+          <td><span class="chip">show variable [var]</span></td>
+          <td><span class="block-tag tag-variable" style="font-size:10px;padding:1px 6px">VARIABLE</span></td>
+          <td>Built-in · Variables</td>
+          <td>បង្ហាញ Monitor</td>
+        </tr>
+        <tr>
+          <td><span class="chip">switch costume to [ ]</span></td>
+          <td><span class="block-tag tag-builtin" style="font-size:10px;padding:1px 6px">BUILT-IN</span></td>
+          <td>Built-in · Looks</td>
+          <td>ប្ដូររូប Sprite</td>
+        </tr>
+        <tr>
+          <td><span class="chip">say [ ]</span></td>
+          <td><span class="block-tag tag-builtin" style="font-size:10px;padding:1px 6px">BUILT-IN</span></td>
+          <td>Built-in · Looks</td>
+          <td>បង្ហាញ Text លើ Sprite</td>
+        </tr>
+        <tr>
+          <td><span class="chip">join [ ] [ ]</span></td>
+          <td><span class="block-tag tag-operator" style="font-size:10px;padding:1px 6px">OPERATOR</span></td>
+          <td>Built-in · Operators</td>
+          <td>ភ្ជាប់ Text+Variable</td>
+        </tr>
+        <tr>
+          <td><span class="chip">[ ] - [ ]</span></td>
+          <td><span class="block-tag tag-operator" style="font-size:10px;padding:1px 6px">OPERATOR</span></td>
+          <td>Built-in · Operators</td>
+          <td>ដក (sensorHeight−distance)</td>
+        </tr>
+        <tr>
+          <td><span class="chip">[ ] &lt; [ ]</span></td>
+          <td><span class="block-tag tag-operator" style="font-size:10px;padding:1px 6px">OPERATOR</span></td>
+          <td>Built-in · Operators</td>
+          <td>ប្រៀបធៀប</td>
+        </tr>
+        <tr>
+          <td><span class="chip">broadcast [ ]</span></td>
+          <td><span class="block-tag tag-event" style="font-size:10px;padding:1px 6px">EVENT</span></td>
+          <td>Built-in · Events</td>
+          <td>ផ្ញើ Signal</td>
+        </tr>
+        <tr>
+          <td><span class="chip">when I receive [ ]</span></td>
+          <td><span class="block-tag tag-event" style="font-size:10px;padding:1px 6px">EVENT</span></td>
+          <td>Built-in · Events</td>
+          <td>ទទួល Signal</td>
+        </tr>
+        <tr>
+          <td><span class="chip">play sound [ ] until done</span></td>
+          <td><span class="block-tag tag-builtin" style="font-size:10px;padding:1px 6px">BUILT-IN</span></td>
+          <td>Built-in · Sound</td>
+          <td>លេង Sound Effect</td>
+        </tr>
+        <tr>
+          <td><span class="chip" style="color:#8b5cf6">read ultrasonic sensor trig [9] echo [10]</span></td>
+          <td><span class="block-tag tag-extension" style="font-size:10px;padding:1px 6px">EXTENSION</span></td>
+          <td>⭐ Arduino Uno Extension</td>
+          <td>អានចម្ងាយ HC-SR04</td>
+        </tr>
+        <tr>
+          <td><span class="chip" style="color:#8b5cf6">set pin [9] as output</span></td>
+          <td><span class="block-tag tag-extension" style="font-size:10px;padding:1px 6px">EXTENSION</span></td>
+          <td>Arduino Uno Extension</td>
+          <td>កំណត់ TRIG Pin</td>
+        </tr>
+        <tr>
+          <td><span class="chip" style="color:#8b5cf6">serial set baud rate to [9600]</span></td>
+          <td><span class="block-tag tag-extension" style="font-size:10px;padding:1px 6px">EXTENSION</span></td>
+          <td>Arduino Uno Extension</td>
+          <td>ដំឡើង Serial Speed</td>
+        </tr>
+        <tr>
+          <td><span class="chip" style="color:#8b5cf6">when device starts up</span></td>
+          <td><span class="block-tag tag-extension" style="font-size:10px;padding:1px 6px">EXTENSION</span></td>
+          <td>Arduino Uno Extension</td>
+          <td>Device Startup Event</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 8: EXHIBITION TIPS ===== -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num" style="background:linear-gradient(135deg,#f97316,#dc2626)">8</div>
+      <div>
+        <div class="section-title">ការរៀបចំពិព័រណ៍ (Exhibition Setup)</div>
+        <div class="section-desc">Display + Presentation Tips</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title"><span class="icon">🎪</span> ការដំឡើង</div>
+        <ul class="checklist">
+          <li>ដំឡើង Sensor លើ Tripod/Door Frame ≈190cm</li>
+          <li>គូររូបជើងឈរ (Foot marker) នៅជាន់</li>
+          <li>ដំឡើង Tablet នៅខាងមុខ (Eye level)</li>
+          <li>ភ្ជាប់ USB Cable Arduino → Tablet</li>
+          <li>ប្រើ mBlock 5 Desktop (Desktop App)</li>
+          <li>បើ Live Mode + ចុច Green Flag</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">💡</span> Presentation Tips</div>
+        <ul class="checklist">
+          <li>ធ្វើ Full Screen Mode (F11)</li>
+          <li>Variable Monitor: Right-click → Large Readout</li>
+          <li>Sprite ទំហំ 100% ចំកណ្ដាល Stage</li>
+          <li>Background: ខ្មៅ (ពណ៌ Contrast ខ្លាំង)</li>
+          <li>Font ក្នុង Costume ≥ 80px</li>
+          <li>Test ជាមួយមនុស្ស 3–4 នាក់ ដើម្បី Calibrate</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="success-box">
+      ✅ <strong>ការ Test ចុងក្រោយ:</strong> ឈរក្រោម Sensor → height Monitor ត្រូវបង្ហាញ ±2cm ។ Costume ត្រូវប្ដូរភ្លាម (ក្នុង 1 វិនាទី) ។ Say bubble ត្រូវបង្ហាញ Text ជា Khmer ។
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  <div>🔬 STEM Project · mBlock 5 + Arduino Uno R3 + HC-SR04</div>
+  <div style="margin-top:6px;color:#475569">Extension: Arduino Uno · Live Mode · Automatic Height Measurement System</div>
+</footer>
+
+</body>
+</html>
